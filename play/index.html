@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://mahmoodsh.com wss://mahmoodsh.com; img-src 'self' data: blob:; manifest-src 'self'; style-src 'self' 'sha256-8PkxP5bfcQPAR4KDkZRTbppipa+bHvfPUCwH4YNdce0='; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+<title>Jahannam Realm</title>
+<meta name="description" content="An online role-playing game, in the browser.">
+<meta name="theme-color" content="#120906">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="fetch" crossorigin href="https://mahmoodsh.com/cache/plays">
+<link rel="icon" type="image/png" href="f/icon-256.8eef97b65d6d.png">
+<link rel="apple-touch-icon" href="f/icon-256.8eef97b65d6d.png">
+<link rel="manifest" href="f/app.a4c4201bc79c.webmanifest">
+<link rel="preload" as="fetch" crossorigin href="f/part.227b4251909a.binz">
+<link rel="preload" as="fetch" crossorigin href="f/part.bbc57ac54707.binz">
+<link rel="preload" as="fetch" crossorigin href="f/part.8f0f705036b1.binz">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #120906; color: #f0dea4;
+  font: 18px/1.5 Optima, Candara, "Noto Sans", "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; touch-action: none }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none }
+#cover { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.6rem; padding: 1.5rem; text-align: center;
+  background: radial-gradient(ellipse at 50% 115%, #5a2408 0, #2a1108 38%, #120906 72%); transition: opacity .25s }
+#cover.gone { opacity: 0; pointer-events: none }
+h1 { margin: 0; width: min(86vw, 34rem) }
+.cut { display: block; width: 100%; height: auto; fill: none; overflow: visible }
+svg[width="0"] { position: absolute }
+.cut path { stroke-linejoin: miter; stroke-miterlimit: 3 }
+.cut .edge { stroke: #170c05; stroke-width: 9 }
+.cut .metal { stroke: url(#gold); stroke-width: 5.4 }
+.cut .light { stroke: #fff2b8; stroke-width: 1; transform: translate(-1.4px, 0); opacity: .75 }
+#bar { width: min(70vw, 20rem); height: .7rem; border: 2px solid #0c0704; outline: 2px solid #8a7f66; background: #2f2016 }
+#in { height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(#ffd766, #b9801f); transition: transform .15s linear }
+#say { margin: 0; max-width: 34rem; min-height: 1.5em; -webkit-user-select: text; user-select: text }
+#say a { color: #ffd766 }
+button { font: inherit; color: #fff3cd; background: #4a443a; border: 2px solid #0c0704; outline: 2px solid #8a7f66; padding: .5rem 1.4rem; cursor: pointer }
+[hidden] { display: none !important }
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true"><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="41"><stop offset="0" stop-color="#ffd766"/><stop offset=".5" stop-color="#e2b64a"/><stop offset="1" stop-color="#a8690f"/></linearGradient></svg>
+<canvas id="game" tabindex="0" aria-label="Jahannam Realm"></canvas>
+<main id="cover">
+  <h1><svg class="cut" viewBox="0 0 358 45" role="img" aria-label="Jahannam Realm"><path class="edge" d="M16.5 5.0L16.5 32.0L7.5 37.0M27.0 39.0L36.0 5.0L45.0 39.0M30.0 28.0L42.0 28.0M55.0 5.0L55.0 39.0M69.0 5.0L69.0 39.0M55.0 20.0L69.0 24.0M79.0 39.0L88.0 5.0L97.0 39.0M82.0 28.0L94.0 28.0M106.5 39.0L106.5 5.0L122.5 39.0L122.5 5.0M132.5 39.0L132.5 5.0L148.5 39.0L148.5 5.0M158.0 39.0L167.0 5.0L176.0 39.0M161.0 28.0L173.0 28.0M186.0 39.0L187.0 5.0L196.0 26.0L205.0 5.0L206.0 39.0M232.5 5.0L232.5 39.0M232.5 7.0L246.5 15.0L233.5 23.0L247.5 39.0M256.5 5.0L256.5 39.0M256.5 7.5L269.5 7.5M256.5 22.0L267.5 22.0M256.5 36.5L269.5 36.5M278.0 39.0L287.0 5.0L296.0 39.0M281.0 28.0L293.0 28.0M305.0 5.0L305.0 39.0M305.0 36.5L318.0 36.5M327.0 39.0L328.0 5.0L337.0 26.0L346.0 5.0L347.0 39.0"/><path class="metal" d="M16.5 5.0L16.5 32.0L7.5 37.0M27.0 39.0L36.0 5.0L45.0 39.0M30.0 28.0L42.0 28.0M55.0 5.0L55.0 39.0M69.0 5.0L69.0 39.0M55.0 20.0L69.0 24.0M79.0 39.0L88.0 5.0L97.0 39.0M82.0 28.0L94.0 28.0M106.5 39.0L106.5 5.0L122.5 39.0L122.5 5.0M132.5 39.0L132.5 5.0L148.5 39.0L148.5 5.0M158.0 39.0L167.0 5.0L176.0 39.0M161.0 28.0L173.0 28.0M186.0 39.0L187.0 5.0L196.0 26.0L205.0 5.0L206.0 39.0M232.5 5.0L232.5 39.0M232.5 7.0L246.5 15.0L233.5 23.0L247.5 39.0M256.5 5.0L256.5 39.0M256.5 7.5L269.5 7.5M256.5 22.0L267.5 22.0M256.5 36.5L269.5 36.5M278.0 39.0L287.0 5.0L296.0 39.0M281.0 28.0L293.0 28.0M305.0 5.0L305.0 39.0M305.0 36.5L318.0 36.5M327.0 39.0L328.0 5.0L337.0 26.0L346.0 5.0L347.0 39.0"/><path class="light" d="M16.5 5.0L16.5 32.0L7.5 37.0M27.0 39.0L36.0 5.0L45.0 39.0M30.0 28.0L42.0 28.0M55.0 5.0L55.0 39.0M69.0 5.0L69.0 39.0M55.0 20.0L69.0 24.0M79.0 39.0L88.0 5.0L97.0 39.0M82.0 28.0L94.0 28.0M106.5 39.0L106.5 5.0L122.5 39.0L122.5 5.0M132.5 39.0L132.5 5.0L148.5 39.0L148.5 5.0M158.0 39.0L167.0 5.0L176.0 39.0M161.0 28.0L173.0 28.0M186.0 39.0L187.0 5.0L196.0 26.0L205.0 5.0L206.0 39.0M232.5 5.0L232.5 39.0M232.5 7.0L246.5 15.0L233.5 23.0L247.5 39.0M256.5 5.0L256.5 39.0M256.5 7.5L269.5 7.5M256.5 22.0L267.5 22.0M256.5 36.5L269.5 36.5M278.0 39.0L287.0 5.0L296.0 39.0M281.0 28.0L293.0 28.0M305.0 5.0L305.0 39.0M305.0 36.5L318.0 36.5M327.0 39.0L328.0 5.0L337.0 26.0L346.0 5.0L347.0 39.0"/></svg></h1>
+  <div id="bar" role="progressbar" aria-label="Loading"><div id="in"></div></div>
+  <p id="say" role="status"></p>
+  <button id="again" type="button" hidden>Try again</button>
+  <noscript>The game needs JavaScript, which this browser has turned off for this page.</noscript>
+</main>
+<script type="application/json" id="build">{"home":"https://mahmoodsh.com","page":"https://jahannamrealm.github.io/play/","others":[{"at":"7f021b077f8a.html","plays":"27253147 63341ea6d4028979a5ce609b5ad9a3d5d23b1f75b700dda7aafcb9fe3548b50b"}],"later":["ahead/more-maps","ahead/over","ahead/over-maps","bundle","jahannamrealm/client/manual.edn"],"plays":"27253147 476b850a859ca1e52a9ad17990207d0ad7e03c1cc5197a471dbb8bfda8cc239e","work":"f/work.82422e446b48.js","scripts":[["f/boot.d1799bd1957f.js",223038],["f/shared.83c0d730ddac.js",1481061],["f/game.20b1c489df67.js",4004323]],"parts":[["content/world.edn",2739],["jahannamrealm/client/stand-ins",104420],["shaders",447083]],"at":{"ahead/more-maps":["f/part.64caf35ab516.binz",1963329],"ahead/over":["f/part.b2270ec2ffd0.binz",8919093],"ahead/over-maps":["f/part.5ce7b4056ee8.binz",3577230],"bundle":["f/part.1c68086b77b6.binz",2013369],"content/world.edn":["f/part.227b4251909a.binz",2739],"jahannamrealm/client/manual.edn":["f/part.f98be5fa08f8.binz",462740],"jahannamrealm/client/stand-ins":["f/part.bbc57ac54707.binz",104420],"jahannamrealm/ui/icons-1":["f/part.c40414c1db79.binz",1780684],"jahannamrealm/ui/icons-2":["f/part.b64ccac8c0f4.binz",7122725],"jahannamrealm/ui/icons-3":["f/part.409e8aa6ccb5.binz",16026125],"jahannamrealm/ui/icons-4":["f/part.9579319c3ff8.binz",28490885],"jahannamrealm/ui/skin-1":["f/part.4f257bc2bf24.binz",4226046],"jahannamrealm/ui/skin-2":["f/part.82e090964ca9.binz",16809497],"jahannamrealm/ui/skin-3":["f/part.0c3d26660db6.binz",25198597],"jahannamrealm/ui/skin-4":["f/part.5876e8b5aef8.binz",33587666],"shaders":["f/part.8f0f705036b1.binz",447083]},"desktop":"https://jahannamrealm.github.io/","version":"7068210050eb"}</script>
+<script defer src="f/boot.d1799bd1957f.js"></script>
+<script defer src="f/shared.83c0d730ddac.js"></script>
+<script defer src="f/game.20b1c489df67.js"></script>
+</body>
+</html>
